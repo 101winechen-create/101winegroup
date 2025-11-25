@@ -1,0 +1,275 @@
+/* --- 全局重置与基础样式 --- */
+body {
+    font-family: 'Georgia', serif; 
+    margin: 0;
+    padding: 0;
+    background-color: #1a1a1a;
+    color: #ccc; 
+    line-height: 1.6;
+}
+ /* --- 新增：产品价格样式 --- */
+.product-price {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #444; /* 价格上方加一条细线 */
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #fff; /* 价格标签颜色 */
+}
+
+.product-price .price-value {
+    color: #ffcc00; /* 价格值使用金色或醒目颜色 */
+    font-size: 1.15em;
+    margin-left: 5px;
+}
+
+/* 确保 Lightbox 样式仍在 styles.css 中 (如上一个回复所示) */
+/* Lightbox 容器样式 */
+.lightbox {
+    visibility: hidden; 
+    opacity: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.lightbox:target {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Lightbox 中的图片样式 */
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    border: 3px solid white;
+    object-fit: contain;
+}
+
+/* 关闭按钮样式 */
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 40px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    line-height: 1;
+    transition: color 0.2s;
+    z-index: 1001;
+}
+
+.lightbox-close:hover {
+    color: #ffcc00;
+}
+
+.lightbox-close:hover {
+    color: #ffcc00;
+}
+/* --- 头部样式：左侧Logo + 品牌名 --- */
+header {
+    background-color: #380000;
+    color: white;
+    padding: 15px 5%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.brand-identity {
+    display: flex;
+    align-items: center;
+}
+.header-logo {
+    max-width: 50px; 
+    height: auto;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 3px rgba(0,0,0,0.5));
+}
+.header-title {
+    margin: 0;
+    font-size: 2.0em;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: #ffcc00; 
+    text-shadow: 1px 1px 1px #000;
+}
+.header-description {
+    font-style: italic;
+    opacity: 0.9;
+    color: #eee; 
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* --- 容器与布局 --- */
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+.tab-content {
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+}
+
+/* --- 选项卡导航栏样式 --- */
+.tab-nav {
+    display: flex;
+    justify-content: center;
+    background-color: #222;
+    border-bottom: 2px solid #500;
+    border-radius: 12px 12px 0 0;
+    flex-wrap: wrap; /* 允许换行以适应小屏幕 */
+}
+.tab-button {
+    padding: 15px 25px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: #ccc;
+    font-size: 1.1em;
+    transition: background-color 0.3s, color 0.3s, border-bottom 0.3s;
+}
+.tab-button:hover {
+    background-color: #3a3a3a;
+    color: white;
+}
+.tab-button.active {
+    color: #ffcc00; 
+    border-bottom: 3px solid #ffcc00; 
+    background-color: #2a2a2a;
+}
+
+/* --- 分页显示/隐藏逻辑 --- */
+.tab-page {
+    display: none; 
+    padding: 20px 0;
+    animation: fadeIn 0.5s ease-in-out; 
+}
+.tab-page.active {
+    display: block; 
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------------------------------------------------------------------- */
+/* 调整后的产品图片区域样式 (product-image) */
+/* ---------------------------------------------------------------------- */
+.product-item {
+    display: flex;
+    margin-bottom: 20px;
+    background-color: #1a1a1a; /* 统一的深色背景 */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    overflow: hidden; /* 确保圆角可见 */
+}
+
+/* 统一图片和详细信息区域的样式基调 */
+.product-image {
+    /* 保持与 product-details 相似的视觉风格 */
+    background-color: #222; 
+    padding: 15px; /* 添加内边距 */
+    border-right: 1px solid #333; /* 增加分隔线 */
+    border-radius: 10px 0 0 10px; /* 只有左侧圆角 */
+    
+    /* 确保图片居中 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* 设置宽度，图片部分略窄于信息部分 */
+    flex: 0 0 200px; /* 固定宽度 */
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    /* 增加图片自身的样式，使其看起来是框架的一部分 */
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.2s; /* 添加轻微悬停效果 */
+}
+
+.product-image a:hover img {
+    transform: scale(1.05); /* 鼠标悬停时轻微放大 */
+}
+
+/* 调整产品详情区域的圆角，与图片区域衔接 */
+.product-details {
+    flex-grow: 1;
+    padding: 15px 20px;
+    border-radius: 0 10px 10px 0; /* 只有右侧圆角 */
+    /* 确保 product-details 的背景颜色与 product-item 相同，以实现无缝衔接 */
+    background-color: #1a1a1a; 
+}
+
+/* ---------------------------------------------------------------------- */
+/* 其他不变的样式保持原样 (如 lightbox, tab-nav, product-params 等) */
+/* ---------------------------------------------------------------------- */
+
+/* --- 优化：参数列表样式 (紧凑排列) --- */
+.product-params {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.param-row {
+    display: flex;
+    padding: 3px 0;
+    border-bottom: 1px dotted #3a3a3a;
+    font-size: 0.95em;
+}
+.param-row:last-child {
+     border-bottom: none;
+}
+.param-name {
+    color: #999;
+    font-weight: bold;
+    width: 80px; 
+    flex-shrink: 0;
+    margin-right: 15px; 
+}
+.param-value {
+    color: #ccc;
+    flex-grow: 1; 
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+    .product-item {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .product-image {
+        margin: 0 0 15px 0;
+    }
+    .param-row {
+        flex-wrap: wrap; 
+        justify-content: flex-start;
+    }
+    .param-name {
+         width: auto;
+         margin-right: 5px;
+    }
+    .tab-button {
+        flex: 1 1 50%; /* 允许按钮在小屏幕上分成两行 */
+        padding: 10px 15px;
+        font-size: 1.0em;
+    }
+}
